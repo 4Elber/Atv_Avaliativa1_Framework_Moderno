@@ -1,0 +1,56 @@
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --accent:#2b6cb0;
+  --ok:#2f855a;
+  --warn:#dd6b20;
+  --danger:#c53030;
+  --text:#1a202c;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  margin:0;
+  padding:1rem;
+  line-height:1.4;
+  background-color: #87acd4;
+}
+
+main{max-width:980px;margin:0 auto;padding:1rem;background:transparent}
+
+h1{margin:0 0 1rem 0}
+section{background:var(--card);padding:1rem;border-radius:8px;box-shadow:0 2px 6px rgba(10,20,30,0.05);margin-bottom:1rem}
+
+.field{display:flex;flex-direction:column;margin-bottom:0.6rem}
+.field label{font-weight:600;margin-bottom:0.25rem}
+.field input, .field select{padding:0.5rem;border-radius:6px;border:1px solid #d1d5db}
+
+.buttons{display:flex;gap:0.5rem;margin-top:0.6rem}
+button{padding:0.45rem 0.8rem;border-radius:6px;border:0;cursor:pointer;background:var(--accent);color:white}
+button[disabled]{opacity:0.5;cursor:not-allowed}
+button:nth-child(2){background:#6b7280}
+
+.filter-section label{display:block;margin-top:0.5rem}
+.stats-section ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0}
+
+.equip-table{width:100%;border-collapse:collapse}
+.equip-table th, .equip-table td{padding:0.5rem 0.6rem;border-bottom:1px solid #eef2f7;text-align:left}
+.actions button{margin-right:0.4rem;padding:0.3rem 0.6rem;background:#e2e8f0;color:#111;border-radius:6px}
+
+.empty-msg{color:#6b7280;font-style:italic}
+
+/* status styles via v-bind :class */
+.status{padding:0.25rem 0.5rem;border-radius:999px;font-weight:600;display:inline-block}
+.status-disponivel{background:rgba(47,133,90,0.12);color:var(--ok);border:1px solid rgba(47,133,90,0.18)}
+.status-emprestado{background:rgba(197,48,48,0.08);color:var(--danger);border:1px solid rgba(197,48,48,0.12)}
+
+/* responsive */
+@media (max-width:640px){
+  .equip-table thead{display:none}
+  .equip-table tr{display:block;margin-bottom:0.8rem;border:1px solid #eef2f7;padding:0.6rem;border-radius:6px}
+  .equip-table td{display:flex;justify-content:space-between;padding:0.4rem 0}
+  .actions{margin-left:0.5rem}
+}

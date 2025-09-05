@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Catálogo de Empréstimo de Equipamentos</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Vue 3 via CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <main id="app">
+    <h1>Catálogo de Empréstimo de Equipamentos</h1>
+
+    <section class="form-section" aria-labelledby="form-title">
+      <h2 id="form-title">{{ editMode ? 'Editar Equipamento' : 'Cadastrar Equipamento' }}</h2>
+
+      <form @submit.prevent="editMode ? saveEdit() : addItem()" novalidate>
+        <div class="field">
+          <label for="nome">Nome <span aria-hidden="true">*</span></label>
+          <input id="nome" ref="nomeInput" v-model.trim="form.nome" required aria-required="true" />
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoria <span aria-hidden="true">*</span></label>
+          <input id="categoria" v-model.trim="form.categoria" required aria-required="true" placeholder="Ex.: Informática, Medição" />
+        </div>
+
+        <div class="field">
+          <label for="patrimonio">Patrimônio <span aria-hidden="true">*</span></label>
+          <input id="patrimonio" v-model.trim="form.patrimonio" required aria-required="true" placeholder="Ex.: UNEMAT-1234" />
+        </div>
+
+        <div class="field">
+          <label for="status">Status <span aria-hidden="true">*</span></label>
+          <select id="status" v-model="form.status" required aria-required="true">
+            <option value="">-- selecione --</option>
+            <option value="disponível">disponível</option>
+            <option value="emprestado">emprestado</option>
+          </select>
+        </div>
+
+        <div class="buttons">
+          <button type="submit" :disabled="!isValid">{{ editMode ? 'Salvar' : 'Adicionar' }}</button>
+          <button type="button" v-if="editMode" @click="cancelEdit()">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="filter-section" aria-labelledby="filter-title">
+      <h2 id="filter-title">Filtros</h2>
+      <label for="filterCategoria">Categoria</label>
+      <input id="filterCategoria" v-model="filters.categoria" placeholder="Filtrar por categoria" />
+
+      <label for="filterStatus">Status</label>
+      <select id="filterStatus" v-model="filters.status">
+        <option value="">Todos</option>
+        <option value="disponível">Disponível</option>
+        <option value="emprestado">Emprestado</option>
+      </select>
+    </section>
+
+    <section class="stats-section" aria-labelledby="stats-title">
+      <h2 id="stats-title">Contadores</h2>
+      <ul>
+        <li>Total: {{ total }}</li>
+        <li>Disponíveis: {{ totalDisponiveis }}</li>
+        <li>Emprestados: {{ totalEmprestados }}</li>
+      </ul>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-title">
+      <h2 id="list-title">Lista de Equipamentos</h2>
+
+      <p v-if="filteredList.length === 0" class="empty-msg">Nenhum equipamento cadastrado ou filtro sem resultados.</p>
+
+      <table v-else class="equip-table" role="table" aria-label="Tabela de equipamentos">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Patrimônio</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in filteredList" :key="item.id">
+            <td>{{ item.nome }}</td>
+            <td>{{ item.categoria }}</td>
+            <td>{{ item.patrimonio }}</td>
+            <td>
+              <span class="status" :class="statusClass(item.status)" :title="item.status">{{ item.status }}</span>
+            </td>
+            <td class="actions">
+              <button @click="startEdit(item)" :aria-label="'Editar ' + item.nome">Editar</button>
+              <button @click="removeItem(item)" :aria-label="'Remover ' + item.nome">Remover</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
